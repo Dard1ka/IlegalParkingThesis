@@ -114,7 +114,7 @@ Isi header (`Dashboard`): rambu Dilarang Parkir (abu-abu saat normal, **menyala*
 
 ### `AlertSidebar.jsx` — Kendaraan berhenti di zona
 
-- Satu baris per kendaraan: glyph status (bentuk rambu), status, `LID{n}` (sama dengan label di video), jenis + warna dalam bahasa Indonesia, **lajur waktu** 0–6 menit dengan garis 1 mnt / 5 mnt (ambang backend 60 / 300 detik), durasi `m:ss`
+- Satu baris per kendaraan: glyph status (bentuk rambu), status, `LID{n}` (sama dengan label di video), jenis + warna dalam bahasa Indonesia, **lajur waktu** 0–3 menit dengan garis 1 mnt / 2 mnt (ambang backend 60 / 120 detik), durasi `m:ss`
 - Kalimat ringkasan menyebut hanya jumlah yang bukan nol; baris pelanggaran diberi latar merah sekali (animasi 200 ms satu kali)
 - Saat koneksi putus: baris jadi netral + "Data terakhir hh.mm.ss"
 - Pengumuman `aria-live` untuk kendaraan yang baru masuk Peringatan / Pelanggaran
@@ -140,7 +140,7 @@ Return value: `{ alerts, stats, connected, error, proc }` — `proc` adalah stat
 Desain "Rambu Menyala" (Okt 2026), disusun dari skill apple-design (Apple HIG: kontras, tipografi, layout, aksesibilitas) dan riset pendapat desainer tentang ciri UI "buatan AI". Spesifikasi lengkapnya ada di riwayat pengerjaan; ringkasnya:
 
 - **Warna hanya untuk arti.** Permukaan abu-abu netral; warna status sama 1:1 dengan kotak yang ditulis backend di video (kuning = Peringatan, merah = Pelanggaran, hijau = Aman, biru = Memantau, cyan = Zona). Merah hanya berarti pelanggaran. Tidak ada warna merek, gradien, ungu, atau glow.
-- **Satu elemen khas:** rambu Dilarang Parkir (PM 13/2014) yang menyala hanya saat aturan 300 detik dilanggar.
+- **Satu elemen khas:** rambu Dilarang Parkir (PM 13/2014) yang menyala hanya saat aturan 120 detik dilanggar.
 - **Tema terang dan gelap** lewat `prefers-color-scheme` (mengikuti mode aplikasi Windows, tanpa tombol di aplikasi), plus `prefers-contrast: more` dan Windows High Contrast. Token di `:root` pada `index.css`; kontras semua pasangan teks ≥ 4,69:1.
 - **Font offline:** Overpass (`@fontsource-variable/overpass`, garis keturunan huruf rambu jalan) hanya untuk teks bergaya rambu dan angka; teks lain memakai Segoe UI bawaan Windows. Angka memakai `tabular-nums`.
 - **Tanpa GPU:** tidak ada animasi berulang, blur, filter, gradien, bayangan, atau transisi. Hanya dua animasi sekali jalan (`tintIn` 200 ms pada baris pelanggaran, `dlgIn` 150 ms pada dialog); keduanya 0 di `?lite` dan `prefers-reduced-motion`. Utilitas Tailwind untuk efek mahal dimatikan di `tailwind.config.js` (`corePlugins`).

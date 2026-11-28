@@ -1,23 +1,23 @@
 /**
  * RuleLane.jsx
  * ─────────────────────────────────────────────────────────────
- * Aturan waktu dalam bentuk lajur 0–6 menit, objek yang sama dengan lajur di
- * setiap baris daftar kendaraan. Batas 60 dtk dan 300 dtk = PARKING_CHECK_SECONDS
+ * Aturan waktu dalam bentuk lajur 0–3 menit, objek yang sama dengan lajur di
+ * setiap baris daftar kendaraan. Batas 60 dtk dan 120 dtk = PARKING_CHECK_SECONDS
  * dan ILLEGAL_PARKING_SECONDS di backend.
  *
  *   <RuleLane />                      (kosong di daftar kendaraan, wizard langkah 2)
  *   import { LANE, lanePct } from './RuleLane'
  *
- * Posisi garis 1 mnt / 5 mnt ada di index.css (.lane-rule.r1 / .r5 dan
- * .at-1 / .at-5): 60/360 = 16,6667 % dan 300/360 = 83,3333 %. Kalau LANE
+ * Posisi garis 1 mnt / 2 mnt ada di index.css (.lane-rule.r1 / .r5 dan
+ * .at-1 / .at-5): 60/180 = 33,3333 % dan 120/180 = 66,6667 %. Kalau LANE
  * diubah, persentase di CSS ikut diubah.
  */
 import { Fragment } from 'react'
 import { StatusGlyph } from './Glyphs'
 
-export const LANE = { WARN_S: 60, VIOL_S: 300, MAX_S: 360 }
+export const LANE = { WARN_S: 60, VIOL_S: 120, MAX_S: 180 }
 
-// Lebar isi lajur (persen) untuk durasi dalam detik. Lewat 6 menit mentok di
+// Lebar isi lajur (persen) untuk durasi dalam detik. Lewat 3 menit mentok di
 // 100; baris menandainya dengan .lane-cap.
 export function lanePct(seconds) {
   const s = Math.max(0, Number(seconds) || 0)

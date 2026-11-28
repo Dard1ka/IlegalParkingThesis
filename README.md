@@ -35,7 +35,7 @@
 | 🎯 **Vehicle Detection** | YOLO11m detects car, bus, truck, motorcycle at 960px input resolution (configurable via `PARKING_VEHICLE_IMGSZ`) |
 | 🔄 **Multi-Object Tracking** | BotSORT tracker with logical ID re-linking across occlusions (up to 80s) |
 | 🗺️ **Multi-Zone ROI** | Draw multiple no-parking polygon zones via interactive dashboard |
-| ⚠️ **3-Stage Alert System** | Monitoring → Warning (60s) → Violation (300s) |
+| ⚠️ **3-Stage Alert System** | Monitoring → Warning (60s) → Violation (120s) |
 | 🔺 **Safety Triangle Detection** | Secondary YOLOv8 model detects warning triangles (breakdown/emergency exception) |
 | 🎨 **Vehicle Color Classification** | HSV-based color detection (12 colors) for precise vehicle identification |
 | 🔊 **Indonesian TTS Alerts** | Edge-TTS with `id-ID-GadisNeural` voice, non-blocking playback via threading |
@@ -89,10 +89,10 @@ Frame → YOLO Track → Filter by ROI → Assignment Logic
      → Color Vote (1 suara saat pertama terlihat)
      → Stationary Check (3s) → Parked State → Color Vote (5 tick terlihat pertama sejak parkir, lalu tetap)
      → 60s: Triangle Check (potongan dari kotak saat mulai parkir) → Warning
-     → 300s: TTS Alert → Violation
+     → 120s: TTS Alert → Violation
 ```
 
-Warna diambil sekali saat kendaraan pertama kali terlihat, lalu diulang dari nol saat kendaraan mulai dianggap parkir: mayoritas 5 tick terlihat pertama (file video step 2: durasi 4–12 s; kamera: 3–7 s), lalu tetap. Tick yang kotaknya dibekukan atau bergeser dari kotak parkir (IoU < 0,6) dilewati. Label warna sudah tampil di dashboard jauh sebelum ambang 300 detik.
+Warna diambil sekali saat kendaraan pertama kali terlihat, lalu diulang dari nol saat kendaraan mulai dianggap parkir: mayoritas 5 tick terlihat pertama (file video step 2: durasi 4–12 s; kamera: 3–7 s), lalu tetap. Tick yang kotaknya dibekukan atau bergeser dari kotak parkir (IoU < 0,6) dilewati. Label warna sudah tampil di dashboard jauh sebelum ambang 120 detik.
 
 ---
 
@@ -283,7 +283,7 @@ Key parameters in `demo3_tts.py` / `backend/processor.py`:
 ```python
 # ── Timing rules ─────────────────────────────────
 PARKING_CHECK_SECONDS   = 60    # Seconds before warning
-ILLEGAL_PARKING_SECONDS = 300   # Seconds before violation
+ILLEGAL_PARKING_SECONDS = 120   # Seconds before violation
 
 # ── Detection ────────────────────────────────────
 VEHICLE_CONF  = 0.25   # Vehicle detection confidence threshold
@@ -309,9 +309,9 @@ Vehicle enters ROI
   │
   ├─ 0s – 3s          → Stationary check (noise filter)
   ├─ 3s – 60s         → 🟡 MONITORING  
-  ├─ 60s – 300s       → 🟠 WARNING (check for safety triangle)
+  ├─ 60s – 120s       → 🟠 WARNING (check for safety triangle)
   │     └─ Triangle detected → ✅ SAFE (emergency/breakdown)
-  └─ > 300s (no triangle) → 🔴 VIOLATION + TTS alert
+  └─ > 120s (no triangle) → 🔴 VIOLATION + TTS alert
 ```
 
 ---

@@ -78,7 +78,7 @@ Password:
 
 Sebelumnya webcam menghitung 1 tick = 1 detik, sehingga di mini PC (1–2 detik
 per tick) durasi parkir tercatat lebih pendek dari kenyataan. Sekarang ambang
-60 detik / 300 detik berarti 60 / 300 detik nyata.
+60 detik / 120 detik berarti 60 / 120 detik nyata.
 
 ### 5a. Sesi kamera: log TXT, screenshot, peringatan suara
 

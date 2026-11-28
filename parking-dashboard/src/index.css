@@ -225,7 +225,7 @@
 
   /* ── Daftar kendaraan ── */
   .vlist {
-    /* Kolom dipakai bersama kepala kolom dan semua baris, supaya garis 1 mnt / 5 mnt
+    /* Kolom dipakai bersama kepala kolom dan semua baris, supaya garis 1 mnt / 2 mnt
        menyambung lurus. Kolom durasi sengaja tetap (bukan auto): lebar auto berbeda
        per baris dan menggeser lajur. */
     --vrow-cols: 20px minmax(0, 1fr) 120px 64px;
@@ -251,8 +251,8 @@
   .vlist-cols-status { grid-column: 1 / span 2; }
   .vlist-cols-lane { grid-column: 3; position: relative; height: 16px; }
   .vlist-cols-lane > span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-  .vlist-cols-lane > .at-1 { left: 16.6667%; }
-  .vlist-cols-lane > .at-5 { left: 83.3333%; }
+  .vlist-cols-lane > .at-1 { left: 33.3333%; }
+  .vlist-cols-lane > .at-5 { left: 66.6667%; }
   .vlist-cols-dur { grid-column: 4; text-align: right; }
 
   .vlist-body {
@@ -289,14 +289,14 @@
   }
   .vrow-dur.is-long { font-size: 20px; }   /* h:mm:ss, durasi >= 1 jam */
 
-  /* Lajur waktu 0–6 menit. Margin negatif menutupi padding + garis pemisah baris,
-     jadi garis 1 mnt / 5 mnt terbaca menyambung dari baris ke baris. */
+  /* Lajur waktu 0–3 menit. Margin negatif menutupi padding + garis pemisah baris,
+     jadi garis 1 mnt / 2 mnt terbaca menyambung dari baris ke baris. */
   .lane { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; position: relative; margin: -9px 0 -8px; }
   .lane-track, .lane-fill { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; }
   .lane-track { right: 0; background: var(--lane-track); }
   .lane-rule  { position: absolute; top: 0; bottom: 0; background: var(--lane-rule); }
-  .lane-rule.r1 { left: calc(16.6667% - .5px); width: 1px; }   /* 60/360 */
-  .lane-rule.r5 { left: calc(83.3333% - 1px);  width: 2px; }   /* 300/360 */
+  .lane-rule.r1 { left: calc(33.3333% - .5px); width: 1px; }   /* 60/180 */
+  .lane-rule.r5 { left: calc(66.6667% - 1px);  width: 2px; }   /* 120/180 */
   .lane-fill  { z-index: 2; background: var(--lane-normal); }  /* di atas garis; garis tetap terlihat di atas dan bawah bar */
   .lane-cap   { position: absolute; right: -4px; top: 50%; width: 2px; height: 12px; margin-top: -6px; z-index: 2; background: var(--lane-normal); }
 
@@ -318,14 +318,14 @@
   .rule-lane-scale { position: relative; height: 16px; font-size: 12px; line-height: 16px; color: var(--text-2); }
   .rule-lane-scale > span { position: absolute; top: 0; white-space: nowrap; }
   .rule-lane-scale > .at-0 { left: 0; }
-  .rule-lane-scale > .at-1 { left: 16.6667%; transform: translateX(-50%); }
-  .rule-lane-scale > .at-5 { left: 83.3333%; transform: translateX(-50%); }
+  .rule-lane-scale > .at-1 { left: 33.3333%; transform: translateX(-50%); }
+  .rule-lane-scale > .at-5 { left: 66.6667%; transform: translateX(-50%); }
   .rule-lane-scale > .at-6 { right: 0; }
   .rule-lane-bar { position: relative; height: 16px; margin-top: 4px; }
   .rule-lane-seg { position: absolute; top: 50%; height: 6px; margin-top: -3px; z-index: 2; }
-  .rule-lane-seg.seg-normal { left: 0; width: 16.6667%; background: var(--lane-normal); }
-  .rule-lane-seg.seg-warn   { left: 16.6667%; width: 66.6666%; background: var(--st-peringatan); }
-  .rule-lane-seg.seg-viol   { left: 83.3333%; right: 0; background: var(--st-pelanggaran); }
+  .rule-lane-seg.seg-normal { left: 0; width: 33.3333%; background: var(--lane-normal); }
+  .rule-lane-seg.seg-warn   { left: 33.3333%; width: 33.3334%; background: var(--st-peringatan); }
+  .rule-lane-seg.seg-viol   { left: 66.6667%; right: 0; background: var(--st-pelanggaran); }
   .rule-lane-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 16px; margin-top: 12px; }
   .rule-lane-dl > dt {
     display: flex; align-items: center; gap: 8px; min-height: 28px;

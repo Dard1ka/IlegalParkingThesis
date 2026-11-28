@@ -145,7 +145,7 @@ Inti dari sistem deteksi. Menjalankan pipeline berikut pada setiap tick (file vi
 4. Assignment: tracker_id → logical_id (dengan re-linking untuk occlusion)
 5. Analisis stasioner (apakah kendaraan diam > 3 detik?)
 6. Jika diam > 60 detik → cek segitiga pengaman (YOLO kedua)
-7. Jika diam > 300 detik tanpa segitiga → VIOLATION + TTS alert
+7. Jika diam > 120 detik tanpa segitiga → VIOLATION + TTS alert
 8. Encode frame hasil annotasi ke JPEG → push ke SharedState
 9. Build daftar alert → push ke SharedState
 ```
@@ -290,7 +290,7 @@ Model, ukuran input, tracker, dan TTS diatur lewat [environment variable](#envir
 
 ```python
 PARKING_CHECK_SECONDS   = 60    # Detik sebelum status WARNING
-ILLEGAL_PARKING_SECONDS = 300   # Detik sebelum status VIOLATION
+ILLEGAL_PARKING_SECONDS = 120   # Detik sebelum status VIOLATION
 VEHICLE_CONF            = 0.25  # Confidence threshold deteksi kendaraan
 TRIANGLE_CONF           = 0.20  # Confidence threshold deteksi segitiga
 OCCLUSION_TTL_SECONDS   = 80    # Maks detik kendaraan tersembunyi tetap dilacak
@@ -306,8 +306,8 @@ Kendaraan masuk ROI
   │
   ├─ 0–3 detik      → Cek stasioner (filter noise)
   ├─ 3–60 detik      → MONITORING (kotak kuning)
-  ├─ 60–300 detik    → WARNING (kotak oranye) + cek segitiga
+  ├─ 60–120 detik    → WARNING (kotak oranye) + cek segitiga
   │     └─ Segitiga ditemukan → SAFE (kotak hijau)
-  └─ >300 detik      → VIOLATION (kotak merah) + TTS alert
+  └─ >120 detik      → VIOLATION (kotak merah) + TTS alert
         (tanpa segitiga)
 ```

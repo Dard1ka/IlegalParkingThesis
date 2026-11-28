@@ -2,7 +2,7 @@
  * AlertSidebar.jsx
  * ─────────────────────────────────────────────────────────────
  * Daftar kendaraan yang berhenti di zona, satu baris per kendaraan dengan
- * lajur waktu 0–6 menit (garis 1 mnt dan 5 mnt menyambung lurus di semua baris).
+ * lajur waktu 0–3 menit (garis 1 mnt dan 2 mnt menyambung lurus di semua baris).
  *
  * Props:
  *   alerts      data dari useAlerts()

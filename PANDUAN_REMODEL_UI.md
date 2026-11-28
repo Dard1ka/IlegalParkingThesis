@@ -114,8 +114,8 @@ Catatan endpoint:
 | Durasi | Segitiga pengaman tidak ada | Segitiga pengaman ada |
 |---|---|---|
 | < 60 detik | `monitoring` | `monitoring` |
-| 60–299 detik | `warning` | `safe` |
-| ≥ 300 detik | `violation` | `safe` |
+| 60–119 detik | `warning` | `safe` |
+| ≥ 120 detik | `violation` | `safe` |
 
 ### 3.4 Sidik video untuk `/upload/check`
 
@@ -135,7 +135,7 @@ Implementasi JS yang sudah jalan ada di `SetupWizard.jsx` (baris 66–85). Forma
 | `src\components\ZoneEditor.jsx`, `src\lib\roiDraw.js`, `src\lib\roiGeometry.js` | menggambar dan mengedit polygon zona (koordinat ternormalisasi) |
 | `src\components\VideoMonitor.jsx` | stream MJPEG, overlay zona, ubah zona saat berjalan |
 | `src\components\AlertSidebar.jsx` | daftar kendaraan dan statusnya |
-| `src\components\RuleLane.jsx` | lajur waktu 0–6 menit dengan garis 60 s / 300 s; posisi garis juga di `index.css` |
+| `src\components\RuleLane.jsx` | lajur waktu 0–3 menit dengan garis 60 s / 120 s; posisi garis juga di `index.css` |
 | `src\components\Icon.jsx`, `Glyphs.jsx` | ikon SVG |
 | `src\hooks\useAlerts.js` | koneksi WebSocket + reconnect |
 | `src\hooks\useFirstFrame.js` | polling `/status` dan `/first_frame` |
@@ -145,7 +145,7 @@ Implementasi JS yang sudah jalan ada di `SetupWizard.jsx` (baris 66–85). Forma
 ## 5. Batasan yang perlu dijaga saat remodel
 
 - **Backend jangan diubah**:
-  - model, imgsz, tracker, ambang deteksi, dan aturan 60/300 detik adalah bagian penelitian;
+  - model, imgsz, tracker, ambang deteksi, dan aturan 60/120 detik adalah bagian penelitian;
   - UI hanya mengonsumsi API di atas.
 - **Mini PC lemah**: i5-2400S, RAM 8 GB, tanpa akselerasi GPU di browser. Deteksi dan browser berbagi CPU yang sama.
   - Mode `?lite` harus tetap ada: tanpa animasi terus-menerus, tanpa `backdrop-filter`/blur, tanpa video/canvas
